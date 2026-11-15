@@ -26,12 +26,14 @@ function App() {
   const isCycleEnded = Boolean(cycleEndDate && cycleEndDate < todayStr);
   
   const handleSaveSettings = async (newSettings: UserSettings) => {
-    updateSettings(newSettings);
+    await updateSettings(newSettings);
 
     if (newSettings.isNotificationEnabled) {
       try {
-        
-        const isSuccess = await scheduleDailyNotification(newSettings.targetHour);
+        console.log("true");
+        const isSuccess = await scheduleDailyNotification(
+          newSettings.targetHour
+        );
 
         if (!isSuccess) {
           alert('알림 권한이 허용되지 않았어요.');
@@ -39,12 +41,19 @@ function App() {
       } catch (error) {
         console.error('알림 업데이트 실패:', error);
       }
+    } else {
+      console.log("false");
+      try {
+        await cancelNotification(1);
+      } catch (error) {
+        console.error('기존 알림 취소 실패:', error);
+      }
     }
   }
 
   const handleCheckNotifications = async () => {
     try {
-        await getPendingNotifications();
+        console.log(await getPendingNotifications());
     } catch (error) {
         console.error('알림 조회 실패:', error);
     }

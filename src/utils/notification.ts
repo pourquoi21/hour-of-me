@@ -9,6 +9,8 @@ export const scheduleDailyNotification = async (targetHour: number): Promise<boo
         return false;
     }
 
+    await cancelNotification(1);
+
     await LocalNotifications.schedule({
         notifications: [
             {
