@@ -1,5 +1,4 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { getNextNotificationTime } from './date';
 
 export const scheduleDailyNotification = async (targetHour: number): Promise<boolean> => {
     const perm = await LocalNotifications.requestPermissions();
@@ -18,8 +17,10 @@ export const scheduleDailyNotification = async (targetHour: number): Promise<boo
                 title: '당신의 N시예요',
                 body: '오늘의 조각을 남겨볼까요?',
                 schedule: {
-                    at: getNextNotificationTime(targetHour),
-                    repeats: true
+                    on: {
+                        hour: targetHour,
+                        minute: 0,
+                    },
                 }
             }
         ]

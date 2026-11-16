@@ -30,7 +30,6 @@ function App() {
 
     if (newSettings.isNotificationEnabled) {
       try {
-        console.log("true");
         const isSuccess = await scheduleDailyNotification(
           newSettings.targetHour
         );
@@ -42,7 +41,6 @@ function App() {
         console.error('알림 업데이트 실패:', error);
       }
     } else {
-      console.log("false");
       try {
         await cancelNotification(1);
       } catch (error) {
@@ -53,7 +51,9 @@ function App() {
 
   const handleCheckNotifications = async () => {
     try {
-        console.log(await getPendingNotifications());
+        // await getPendingNotifications();
+        const notifications = await getPendingNotifications();
+        alert(JSON.stringify(notifications, null, 2));
     } catch (error) {
         console.error('알림 조회 실패:', error);
     }
@@ -138,6 +138,20 @@ function App() {
       )}
       <button onClick={handleCheckNotifications}>
         예약 알림 확인
+      </button>
+      <button onClick={() => 
+        handleSaveSettings({
+          ...settings,
+          targetHour: 15,
+        })}>
+        예약 15시로 만들기
+      </button>
+      <button onClick={() => 
+        handleSaveSettings({
+          ...settings,
+          targetHour: 23,
+        })}>
+        예약 23시로 만들기
       </button>
     </div>
   );
