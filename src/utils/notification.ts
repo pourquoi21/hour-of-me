@@ -2,11 +2,6 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 
 export const scheduleDailyNotification = async (targetHour: number): Promise<boolean> => {
     const perm = await LocalNotifications.requestPermissions();
-    
-    if (perm.display !== 'granted') {
-        alert('알림 권한이 허용되지 않았어요');
-        return false;
-    }
 
     await cancelNotification(1);
 
