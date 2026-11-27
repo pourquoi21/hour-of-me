@@ -17,6 +17,7 @@ function App() {
   const { isLoading, hasStoredSettings, updateSettings, settings } = useSettingsStorage();
   const { records, saveRecord, deleteRecord } = useRecordStorage(); 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
   const selectedRecord = selectedDate ? records.find((r) => r.date === selectedDate) : null;
 
   const todayStr = toDateString(new Date());
@@ -87,8 +88,7 @@ function App() {
         onStartNewCycle={handleSaveSettings}
       />
     )
-  }
-  
+  }  
   return (
     <div>
       메인 화면
@@ -110,8 +110,7 @@ function App() {
           onClose={handleClose}
         />
         }
-      
-      {todayRecord ? (
+      {todayRecord && !isEditing ? ( 
         <div>
             <h3>{todayRecord.emotionLabel}</h3>
             {todayRecord.note && (
@@ -126,6 +125,12 @@ function App() {
             )}
             <button
               type="button"
+              onClick={() => setIsEditing(true)}
+            >
+              수정하기
+            </button>
+            <button
+              type="button"
               onClick={() => deleteRecord(todayRecord.id)}
             >
               다시쓰기
@@ -134,7 +139,10 @@ function App() {
       ) : (
         <RecordView
           onSaveRecord={saveRecord}
-          targetHour={settings.targetHour} />
+          targetHour={settings.targetHour}
+          isEditing={isEditing}
+          initialRecord={todayRecord}
+          onSaveComplete={() => setIsEditing(false)} />
       )}
       <button onClick={handleCheckNotifications}>
         예약 알림 확인

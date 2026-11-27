@@ -6,6 +6,9 @@ import { toDateString } from "../utils/date";
 interface RecordViewProps {
     onSaveRecord: (record: RecordItem) => void;
     targetHour: number;
+    isEditing: boolean;
+    initialRecord?: RecordItem;
+    onSaveComplete: () => void;
 }
 
 export function getTimeBasedGreetingMessage(targetHour: number) {
@@ -23,15 +26,25 @@ export function getTimeBasedGreetingMessage(targetHour: number) {
 }
 
 
-export function RecordView({ onSaveRecord, targetHour }: RecordViewProps) {
-    const [selectedTag, setSelectedTag] = useState<EmotionTag>(DEFAULT_EMOTION_TAGS[0]);
-    const [note, setNote] = useState("");
+export function RecordView({ onSaveRecord, targetHour, isEditing, initialRecord, onSaveComplete }: RecordViewProps) {
+    const [selectedTag, setSelectedTag] = useState<EmotionTag>(
+        initialRecord
+        ? {
+            id: initialRecord.emotionId,
+            label: initialRecord.emotionLabel,
+            color: initialRecord.color,
+        }
+        : DEFAULT_EMOTION_TAGS[0]
+    );
+    const [note, setNote] = useState(initialRecord?.note ?? "");
 
     const handleSave = () => {
         const today = toDateString(new Date());
 
         const record: RecordItem = {
-            id: `${today}_${targetHour}`,
+            id: isEditing && initialRecord
+                ? initialRecord.id
+                : `${today}_${targetHour}`,
             date: today,
             targetHour,
             createdAt: new Date().toISOString(),
@@ -42,8 +55,11 @@ export function RecordView({ onSaveRecord, targetHour }: RecordViewProps) {
             note,
         }
         onSaveRecord(record);
+        onSaveComplete();
     }
 
+    console.log("initialRecord:", initialRecord);
+    console.log("note:", note);
     return (
         <div>
             <h2>오늘의 감정</h2>
@@ -74,7 +90,6 @@ export function RecordView({ onSaveRecord, targetHour }: RecordViewProps) {
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="한 줄 메모를 남겨보세요"
             />
-
             <button
                 type="button"
                 onClick={handleSave}
