@@ -112,29 +112,30 @@ function App() {
         }
       {todayRecord && !isEditing ? ( 
         <div>
-            <h3>{todayRecord.emotionLabel}</h3>
-            {todayRecord.note && (
-              <p
-                style={{
-                  color: "#888",
-                  fontStyle: "italic",
-                }}
-              >
-                "{todayRecord.note}"
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={() => setIsEditing(true)}
+          <h2>오늘의 감정</h2>
+          <h3>{todayRecord.emotionLabel}</h3>
+          {todayRecord.note && (
+            <p
+              style={{
+                color: "#888",
+                fontStyle: "italic",
+              }}
             >
-              수정하기
-            </button>
-            <button
-              type="button"
-              onClick={() => deleteRecord(todayRecord.id)}
-            >
-              다시쓰기
-            </button>
+              "{todayRecord.note}"
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsEditing(true)}
+          >
+            수정하기
+          </button>
+          <button
+            type="button"
+            onClick={() => deleteRecord(todayRecord.id)}
+          >
+            다시쓰기
+          </button>
         </div>
       ) : (
         <RecordView
@@ -142,7 +143,8 @@ function App() {
           targetHour={settings.targetHour}
           isEditing={isEditing}
           initialRecord={todayRecord}
-          onSaveComplete={() => setIsEditing(false)} />
+          onSaveComplete={() => setIsEditing(false)}
+          onCloseEdit={() => setIsEditing(false)} />
       )}
       <button onClick={handleCheckNotifications}>
         예약 알림 확인

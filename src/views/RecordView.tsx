@@ -9,6 +9,7 @@ interface RecordViewProps {
     isEditing: boolean;
     initialRecord?: RecordItem;
     onSaveComplete: () => void;
+    onCloseEdit: () => void;
 }
 
 export function getTimeBasedGreetingMessage(targetHour: number) {
@@ -26,7 +27,14 @@ export function getTimeBasedGreetingMessage(targetHour: number) {
 }
 
 
-export function RecordView({ onSaveRecord, targetHour, isEditing, initialRecord, onSaveComplete }: RecordViewProps) {
+export function RecordView({
+    onSaveRecord,
+    targetHour,
+    isEditing,
+    initialRecord,
+    onSaveComplete,
+    onCloseEdit,
+}: RecordViewProps) {
     const [selectedTag, setSelectedTag] = useState<EmotionTag>(
         initialRecord
         ? {
@@ -58,8 +66,9 @@ export function RecordView({ onSaveRecord, targetHour, isEditing, initialRecord,
         onSaveComplete();
     }
 
-    console.log("initialRecord:", initialRecord);
-    console.log("note:", note);
+    const handleCloseEdit = () => {
+        onCloseEdit();
+    }
     return (
         <div>
             <h2>오늘의 감정</h2>
@@ -94,8 +103,16 @@ export function RecordView({ onSaveRecord, targetHour, isEditing, initialRecord,
                 type="button"
                 onClick={handleSave}
             >
-                기록 남기기
+                {isEditing ? "수정 완료" : "기록 남기기"}
             </button>
+            {isEditing && 
+                <button
+                type="button"
+                onClick={handleCloseEdit}
+            >
+                수정 취소
+            </button>
+            }
         </div>
     );
 
