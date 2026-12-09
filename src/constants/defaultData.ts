@@ -10,17 +10,30 @@ export const DEFAULT_EMOTION_TAGS: EmotionTag[] = [
     { id: 'gloomy', label: '우울', color: '#7A8B99', isDefault: true},
 ]
 
-export const PRESET_COLOR_PALETTE: string[] = [
-  '#FF96BA',
-  '#FDE68A',
-  '#A2E1DB',
-  '#CBAACB',
-  '#7BA4D9',
-  '#7A8B99',
-  '#FBCFE8',
-  '#FED7AA',
-  '#CBD5E1',
-];
+export const PRESET_COLOR_PALETTE = {
+    pastel: [
+    '#FF96BA',
+    '#FDE68A',
+    '#A2E1DB',
+    '#CBAACB',
+    '#7BA4D9',
+    '#7A8B99',
+    '#FBCFE8',
+    '#FED7AA',
+    '#CBD5E1',
+    ],
+    vivid: [
+    '#FF3366',
+    '#FFC400',
+    '#00C896',
+    '#9A46FF',
+    '#2378F5',
+    '#455A64',
+    '#FF62B0',
+    '#FF822E',
+    '#64748B',
+    ],
+} as const;
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
     targetHour: 15,
