@@ -10,6 +10,7 @@ interface RecordViewProps {
     initialRecord?: RecordItem;
     onSaveComplete: () => void;
     onCloseEdit: () => void;
+    palette: EmotionTag[];
 }
 
 export function getTimeBasedGreetingMessage(targetHour: number) {
@@ -34,6 +35,7 @@ export function RecordView({
     initialRecord,
     onSaveComplete,
     onCloseEdit,
+    palette,
 }: RecordViewProps) {
     const [selectedTag, setSelectedTag] = useState<EmotionTag>(
         initialRecord
@@ -42,7 +44,8 @@ export function RecordView({
             label: initialRecord.emotionLabel,
             color: initialRecord.color,
         }
-        : DEFAULT_EMOTION_TAGS[0]
+        // : DEFAULT_EMOTION_TAGS[0]
+        : palette[0]
     );
     const [note, setNote] = useState(initialRecord?.note ?? "");
 
@@ -73,7 +76,8 @@ export function RecordView({
         <div>
             <h2>오늘의 감정</h2>
             <p>{getTimeBasedGreetingMessage(targetHour)}</p>
-            {DEFAULT_EMOTION_TAGS.map((t) => {
+            {/* {DEFAULT_EMOTION_TAGS.map((t) => { */}
+            {palette.map((t) => {
               const isSelected = selectedTag.id === t.id;
               
               return (

@@ -10,7 +10,16 @@ export const DEFAULT_EMOTION_TAGS: EmotionTag[] = [
     { id: 'gloomy', label: '우울', color: '#7A8B99', isDefault: true},
 ]
 
-export const PRESET_COLOR_PALETTE = {
+export const DEFAULT_EMOTIONS = [
+    { id: 'passion', label: '열정', isDefault: true},
+    { id: 'joy', label: '기쁨', isDefault: true},
+    { id: 'peace', label: '편안', isDefault: true},
+    { id: 'tired', label: '피곤', isDefault: true},
+    { id: 'anxious', label: '불안', isDefault: true},
+    { id: 'gloomy', label: '우울', isDefault: true},
+]
+
+export const PRESET_COLOR_PALETTES = {
     pastel: [
     '#FF96BA',
     '#FDE68A',

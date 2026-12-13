@@ -144,7 +144,9 @@ function App() {
           isEditing={isEditing}
           initialRecord={todayRecord}
           onSaveComplete={() => setIsEditing(false)}
-          onCloseEdit={() => setIsEditing(false)} />
+          onCloseEdit={() => setIsEditing(false)}
+          palette={settings.palette}
+        />
       )}
       <button onClick={handleCheckNotifications}>
         예약 알림 확인
