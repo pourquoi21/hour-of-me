@@ -1,8 +1,11 @@
+import { useState } from "react";
 import type { UserSettings } from "../types/record";
+import { PRESET_COLOR_PALETTES } from "../constants/defaultData";
 
 type CycleMode = UserSettings['cycleMode'];
+type PaletteName = keyof typeof PRESET_COLOR_PALETTES;
 
-interface SettingsFormProps {
+interface SettingsFormPropsimport {
     targetHour: number;
     setTargetHour: (h: number) => void;
     cycleMode: CycleMode;
@@ -10,6 +13,8 @@ interface SettingsFormProps {
 }
 
 export function SettingsForm({targetHour, setTargetHour, cycleMode, setCycleMode}: SettingsFormProps) {
+    const [selectedPalette, setSelectedPalette] = useState<PaletteName>('pastel');
+
     return (
         <>
             <h2>하루 중 가장 나다운 N시를 골라주세요</h2>
