@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { UserSettings } from "../types/record";
 import { PRESET_COLOR_PALETTES } from "../constants/defaultData";
+import { PaletteSelectCard } from "./PaletteSelectCard";
 
 type CycleMode = UserSettings['cycleMode'];
 type PaletteName = keyof typeof PRESET_COLOR_PALETTES;
 
-interface SettingsFormPropsimport {
+interface SettingsFormProps {
     targetHour: number;
     setTargetHour: (h: number) => void;
     cycleMode: CycleMode;
@@ -27,6 +28,9 @@ export function SettingsForm({targetHour, setTargetHour, cycleMode, setCycleMode
                     <option key={i} value={i}>{i}시</option>
                 ))}
             </select>
+            <PaletteSelectCard
+                palette={selectedPalette}
+            />
             <fieldset>
                 <legend>기록 주기를 선택해주세요.</legend>
                 <input type="radio"

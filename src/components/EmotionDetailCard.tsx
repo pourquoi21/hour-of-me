@@ -7,23 +7,23 @@ interface EmotionDetailCardProps {
 
 export function EmotionDetailCard({record, onClose}: EmotionDetailCardProps) {
     if (!record) {
-    return (
-      <div
-        style={{
-          marginTop: '16px',
-          padding: '20px',
-          backgroundColor: '#fafafa',
-          borderRadius: '12px',
-          border: '1px dashed #e0e0e0',
-          textAlign: 'center',
-          color: '#888',
-          fontSize: '14px',
-        }}
-      >
-        남겨진 감정 조각이 없는 날이에요.
-      </div>
-    );
-  }
+      return (
+        <div
+          style={{
+            marginTop: '16px',
+            padding: '20px',
+            backgroundColor: '#fafafa',
+            borderRadius: '12px',
+            border: '1px dashed #e0e0e0',
+            textAlign: 'center',
+            color: '#888',
+            fontSize: '14px',
+          }}
+        >
+          남겨진 감정 조각이 없는 날이에요.
+        </div>
+      );
+    }
   
 
   return (
